@@ -8,11 +8,11 @@ var started = false;
 
 var level = 0;
 $(document).keydown(function() {
-if (!started){
-    $("#level-title").text("Level " + level);
-    nextSequence();
-    started = true;
-}
+    if (!started){
+        $("#level-title").text("Level " + level);
+        nextSequence();
+        started = true;
+    }
 });
 
 
@@ -26,9 +26,23 @@ function myHandlerFunction(clickedButton) {
     userClickedPattern.push(userChosenColour);
     playSound(userChosenColour);
     animatePress(userChosenColour);
+    checkAnswer(userClickedPattern.length-1);
 }
+function checkAnswer(currentLevel) {
+    if(gamePattern[currentLevel] === userClickedPattern[currentLevel]){
+        console.log("success");
 
+        if (userClickedPattern.length === gamePattern.length){
+            setTimeout(function () {
+            nextSequence();
+            }, 1000);
+        }
+    }else {
+        console.log("wrong");
+    }
+}
 function nextSequence() {
+    userClickedPattern = [];
     level++;
     $("#level-title").text("Level " + level);
     var randomNumber;
