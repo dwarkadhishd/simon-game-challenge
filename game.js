@@ -4,6 +4,18 @@ var gamePattern = [];
 
 var userClickedPattern = [];
 
+var started = false;
+
+var level = 0;
+$(document).keydown(function() {
+if (!started){
+    $("#level-title").text("Level " + level);
+    nextSequence();
+    started = true;
+}
+});
+
+
 $(".btn").on("click", function() {
   myHandlerFunction(this);
 });
@@ -13,9 +25,12 @@ function myHandlerFunction(clickedButton) {
     var userChosenColour = $(clickedButton).attr("id");;
     userClickedPattern.push(userChosenColour);
     playSound(userChosenColour);
+    animatePress(userChosenColour);
 }
 
 function nextSequence() {
+    level++;
+    $("#level-title").text("Level " + level);
     var randomNumber;
     randomNumber = Math.floor(Math.random() * 4);
     var randomChosenColour = buttonColours[randomNumber];
@@ -30,3 +45,11 @@ function playSound(name){
     audio.play();
 }
 
+function animatePress(currentColour){
+    var activebutton = $("#"+currentColour);
+    activebutton.addClass("pressed");
+
+    setTimeout(function() {
+        activebutton.removeClass("pressed")
+    }, 100);
+}
