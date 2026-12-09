@@ -1,11 +1,9 @@
-// it will hold the sequence of "red", "blue", "green", "yellow" colors
 var buttonColours  = ["red", "blue", "green", "yellow"];
-// this will hold the choosen colors 
+
 var gamePattern = [];
 
 var userClickedPattern = [];
 
-// Recommended: select by the shared class
 $(".btn").on("click", function() {
   myHandlerFunction(this);
 });
@@ -14,9 +12,8 @@ function myHandlerFunction(clickedButton) {
   
     var userChosenColour = $(clickedButton).attr("id");;
     userClickedPattern.push(userChosenColour);
-
+    playSound(userChosenColour);
 }
-
 
 function nextSequence() {
     var randomNumber;
@@ -25,6 +22,11 @@ function nextSequence() {
     gamePattern.push(randomChosenColour);
 
     $("#" + randomChosenColour).fadeOut(100).fadeIn(100).fadeOut(100).fadeIn(100);
+    playSound(randomChosenColour);
 }
 
+function playSound(name){
+    var audio = new Audio("./sounds/" + name + ".mp3"); 
+    audio.play();
+}
 
